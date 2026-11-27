@@ -13,6 +13,7 @@
         .photo { width: 250px; height: 250px; object-fit: cover; border-radius: 15px; margin: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
         .date-item { margin: 15px; font-size: 20px; color: #333; font-weight: bold; }
         p.love-line { margin: 5px 0; font-size: 18px; color: #555; }
+        .magic-btn { background: #ff4d94; color: white; border: none; padding: 15px 30px; font-size: 20px; font-weight: bold; border-radius: 30px; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 15px rgba(255,77,148,0.4); }
     </style>
 </head>
 <body>
@@ -24,10 +25,8 @@
 </div>
 
 <div id="love" class="content active">
-    <div style="font-size: 24px; color: #ff1a75; font-weight: bold; margin-bottom: 20px;">Ты — мое главное счастье!</div>
-    <p class="love-line">Каждый день с тобой — это подарок.</p>
-    <p class="love-line">Спасибо, что ты есть у меня.</p>
-    <p class="love-line">Люблю тебя бесконечно!</p>
+    <button class="magic-btn" onclick="alert('Ты — мое главное счастье!')">Нажми меня</button>
+    <div id="love-text" style="margin-top: 20px;"></div>
 </div>
 
 <div id="dates" class="content">
@@ -65,6 +64,13 @@
         document.getElementById(tabName).style.display = "block";
         evt.currentTarget.className += " active";
     }
+
+    const loveContainer = document.getElementById('love-text');
+    let htmlContent = '';
+    for (let i = 1; i <= 1000; i++) {
+        htmlContent += '<p class="love-line">' + i + '. Я тебя люблю!</p>';
+    }
+    loveContainer.innerHTML = htmlContent;
 </script>
 
 </body>
