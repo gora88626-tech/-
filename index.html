@@ -1,73 +1,70 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>Для любимой</title>
-<style>
-  body { font-family: sans-serif; text-align: center; background: #ffe6e6; margin: 0; }
-  .tabs { display: flex; justify-content: center; background: #ff9999; padding: 10px; position: sticky; top: 0; }
-  .tab-btn { background: none; border: none; padding: 10px 20px; cursor: pointer; font-size: 16px; color: white; font-weight: bold; }
-  .tab-btn.active { border-bottom: 3px solid white; }
-  .content { display: none; padding: 20px; }
-  .content.active { display: block; }
-  .photo { width: 250px; height: 250px; object-fit: cover; margin: 10px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-  .date-item { margin: 15px; font-size: 20px; font-weight: bold; color: #cc0000; background: white; padding: 10px; border-radius: 8px; display: inline-block; }
-  p.love-line { margin: 5px 0; font-size: 18px; color: #333; }
-</style>
+    <meta charset="UTF-8">
+    <title>Для любимой</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #ffe6f2; margin: 0; padding: 20px; }
+        .tabs { display: flex; justify-content: center; margin-bottom: 20px; }
+        .tab-btn { background: none; border: none; font-size: 18px; padding: 10px 20px; cursor: pointer; color: #666; font-weight: bold; }
+        .tab-btn.active { border-bottom: 3px solid #ff4d94; color: #ff4d94; }
+        .content { display: none; padding: 20px; }
+        .content.active { display: block; }
+        .photo { width: 250px; height: 250px; object-fit: cover; border-radius: 15px; margin: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .date-item { margin: 15px; font-size: 20px; color: #333; font-weight: bold; }
+        p.love-line { margin: 5px 0; font-size: 18px; color: #555; }
+    </style>
 </head>
 <body>
 
 <div class="tabs">
-  <button class="tab-btn active" onclick="openTab(event, 'love')">Люблю</button>
-  <button class="tab-btn" onclick="openTab(event, 'photos')">Наши фото</button>
-  <button class="tab-btn" onclick="openTab(event, 'dates')">Важные даты</button>
-  <button class="tab-btn" onclick="openTab(event, 'surprise')">Сюрприз</button>
+    <button class="tab-btn active" onclick="openTab(event, 'love')">Любовь</button>
+    <button class="tab-btn" onclick="openTab(event, 'dates')">Даты</button>
+    <button class="tab-btn" onclick="openTab(event, 'memories')">Воспоминания</button>
 </div>
 
 <div id="love" class="content active">
-  <div id="love-text"></div>
-</div>
-
-<div id="photos" class="content">
-  <p>Нажми на фото, чтобы узнать секрет:</p>
-  <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500" class="photo" onclick="alert('В этот день я понял, что влюблен!')">
-  <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500" class="photo" onclick="alert('Самые лучшие моменты — с тобой.')">
+    <div style="font-size: 24px; color: #ff1a75; font-weight: bold; margin-bottom: 20px;">Ты — мое главное счастье!</div>
+    <p class="love-line">Каждый день с тобой — это подарок.</p>
+    <p class="love-line">Спасибо, что ты есть у меня.</p>
+    <p class="love-line">Люблю тебя бесконечно!</p>
 </div>
 
 <div id="dates" class="content">
-  <h2>Особенные даты</h2>
-  <div><div class="date-item">27.02.2026 — наш первый диалог с тобой после того, как мы узнали, что ты мне нравишься</div></div>
-  <div><div class="date-item">09.10.2026 — день, когда мы начали встречаться опять (3)</div></div>
-  <div><div class="date-item">07.07.2034 — наша будущая свадьба</div></div>
+    <div class="date-item">Первая встреча: 29.10.2026</div>
+    <div class="date-item">Наш первый поцелуй: 30.10.2026</div>
+    <div class="date-item">Поездка в Карпаты: 14.11.2026</div>
 </div>
 
-<div id="surprise" class="content">
-  <h2>Центр управления счастьем</h2>
-  <br>
-  <button onclick="alert('ты — моё главное счастье')" style="padding: 20px 40px; font-size: 20px; background: #ff1a1e; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(255,26,30,0.4);">Жми для дозы любви</button>
+<div id="memories" class="content">
+    <div>
+        <img src="IMG_1.jpg" class="photo" alt="Воспоминание 1">
+        <img src="IMG_2.jpg" class="photo" alt="Воспоминание 2">
+        <img src="IMG_3.jpg" class="photo" alt="Воспоминание 3">
+        <img src="IMG_4.jpg" class="photo" alt="Воспоминание 4">
+        <img src="IMG_5.jpg" class="photo" alt="Воспоминание 5">
+        <img src="IMG_6.jpg" class="photo" alt="Воспоминание 6">
+        <img src="IMG_7.jpg" class="photo" alt="Воспоминание 7">
+        <img src="IMG_8.jpg" class="photo" alt="Воспоминание 8">
+        <img src="IMG_9.jpg" class="photo" alt="Воспоминание 9">
+        <img src="IMG_10.jpg" class="photo" alt="Воспоминание 10">
+    </div>
 </div>
 
 <script>
-  function openTab(evt, tabName) {
-    var i, content, tablinks;
-    content = document.getElementsByClassName("content");
-    for (i = 0; i < content.length; i++) {
-      content[i].style.display = "none";
+    function openTab(evt, tabName) {
+        var i, content, tablinks;
+        content = document.getElementsByClassName("content");
+        for (i = 0; i < content.length; i++) {
+            content[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
     }
-    tablinks = document.getElementsByClassName("tab-btn");
-    for (i = 0; i < tablinks.length; i++) {
-      tablinks[i].className = tablinks[i].className.replace(" active", "");
-    }
-    document.getElementById(tabName).style.display = "block";
-    evt.currentTarget.className += " active";
-  }
-
-  const loveContainer = document.getElementById('love-text');
-  let htmlContent = '';
-  for(let i = 1; i <= 1000; i++) {
-    htmlContent += '<p class="love-line">' + i + '. Я тебя люблю!</p>';
-  }
-  loveContainer.innerHTML = htmlContent;
 </script>
 
 </body>
