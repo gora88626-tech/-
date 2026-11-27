@@ -5,13 +5,14 @@
 <title>Для любимой</title>
 <style>
   body { font-family: sans-serif; text-align: center; background: #ffe6e6; margin: 0; }
-  .tabs { display: flex; justify-content: center; background: #ff9999; padding: 10px; }
+  .tabs { display: flex; justify-content: center; background: #ff9999; padding: 10px; position: sticky; top: 0; }
   .tab-btn { background: none; border: none; padding: 10px 20px; cursor: pointer; font-size: 16px; color: white; font-weight: bold; }
   .tab-btn.active { border-bottom: 3px solid white; }
   .content { display: none; padding: 20px; }
   .content.active { display: block; }
-  .photo { width: 200px; height: 200px; object-fit: cover; margin: 10px; border-radius: 10px; cursor: pointer; }
-  .date-item { margin: 10px; font-size: 18px; font-weight: bold; color: #cc0000; }
+  .photo { width: 250px; height: 250px; object-fit: cover; margin: 10px; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+  .date-item { margin: 15px; font-size: 20px; font-weight: bold; color: #cc0000; background: white; padding: 10px; border-radius: 8px; display: inline-block; }
+  p.love-line { margin: 5px 0; font-size: 18px; color: #333; }
 </style>
 </head>
 <body>
@@ -28,19 +29,21 @@
 </div>
 
 <div id="photos" class="content">
-  <p>Нажми на фото, чтобы увеличить:</p>
-  <img src="https://via.placeholder.com/200/ffb6c1/000000?text=Любимое+фото" class="photo" onclick="alert('Ты у меня самая лучшая!')">
-  <img src="https://via.placeholder.com/200/ffcccb/000000?text=Наше+место" class="photo" onclick="alert('Скучаю по этому дню!')">
+  <p>Нажми на фото, чтобы узнать секрет:</p>
+  <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500" class="photo" onclick="alert('В этот день я понял, что влюблен!')">
+  <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500" class="photo" onclick="alert('Самые лучшие моменты — с тобой.')">
 </div>
 
 <div id="dates" class="content">
-  <div class="date-item">14.02.2025 — Наше первое свидание</div>
-  <div class="date-item">20.08.2025 — Поездка к морю</div>
+  <h2>Особенные для нас дни</h2>
+  <div><div class="date-item">14.02.2025 — Наше первое свидание</div></div>
+  <div><div class="date-item">20.08.2025 — Тот самый день</div></div>
 </div>
 
 <div id="surprise" class="content">
-  <h2>Магическая кнопка</h2>
-  <button onclick="alert('Ты делаешь меня самым счастливым человеком!')" style="padding: 15px 30px; font-size: 18px; background: #ff4d4d; color: white; border: none; border-radius: 5px; cursor: pointer;">Нажми меня</button>
+  <h2>Центр управления счастьем</h2>
+  <br>
+  <button onclick="alert('Ты — моё главное счастье!')" style="padding: 20px 40px; font-size: 20px; background: #ff1a1e; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(255,26,30,0.4);">Жми для дозы любви</button>
 </div>
 
 <script>
@@ -51,7 +54,7 @@
       content[i].style.display = "none";
     }
     tablinks = document.getElementsByClassName("tab-btn");
-    for (i = 0; i < tablinks.length {
+    for (i = 0; i < tablinks.length; i++) {
       tablinks[i].className = tablinks[i].className.replace(" active", "");
     }
     document.getElementById(tabName).style.display = "block";
@@ -59,11 +62,11 @@
   }
 
   const loveContainer = document.getElementById('love-text');
-  let text = '';
+  let htmlContent = '';
   for(let i = 1; i <= 1000; i++) {
-    text += i + '. Я тебя люблю! ';
+    htmlContent += '<p class="love-line">' + i + '. Я тебя люблю!</p>';
   }
-  loveContainer.innerHTML = text;
+  loveContainer.innerHTML = htmlContent;
 </script>
 
 </body>
